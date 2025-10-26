@@ -1,20 +1,20 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LensLabController;
 
-// Route untuk halaman utama
-Route::get('/', [LensLabController::class, 'index']);
+Route::get('/', function () {
+    return view('welcome');
+});
 
-// Route untuk landing page  
-Route::get('/landing', [LensLabController::class, 'index']);
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-// Route untuk halaman catalog
-Route::get('/catalog', [LensLabController::class, 'catalog']);
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-// Route untuk halaman about
-Route::get('/about', [LensLabController::class, 'about']);
-
-// Resource Routes untuk CRUD items (otomatis generate semua route CRUD)
-Route::resource('items', LensLabController::class);
-
+require __DIR__.'/auth.php';

@@ -42,8 +42,8 @@
                     </li> -->
                 </ul>
                 <div class="d-flex"> 
-                        <a class="btn btn-signup-custom" href="#">Sign up</a>
-                        <a class="btn btn-login-custom" href="#">Login</a>
+                        <a class="btn btn-signup-custom" href="{{ route('register') }}">Sign up</a>
+                        <a class="btn btn-login-custom" href="{{ route('login') }}">Login</a>
                 </div>
             </div>
         </div>
