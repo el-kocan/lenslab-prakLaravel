@@ -51,6 +51,22 @@
             </div>
         @endif
 
+    <div class="container mt-4">
+    <h2>{{ $title ?? 'Katalog Items' }}</h2>
+
+    {{-- Admin Menu (hanya tampil untuk admin) --}}
+    @auth
+        @if(Auth::user()->role === 'admin')
+        <div class="alert alert-info">
+            <i class="bi bi-shield-lock"></i> 
+            Anda login sebagai <strong>Admin</strong>. 
+            <a href="{{ route('admin.dashboard') }}" class="alert-link">
+                Lihat Dashboard Admin
+            </a>
+        </div>
+        @endif
+    @endauth
+
         <!-- Form Pencarian dan Filter Section -->
         <div class="row mb-4">
             <!-- Form Pencarian -->
