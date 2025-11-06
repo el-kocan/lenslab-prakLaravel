@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LensLabController;
+use App\Http\Controllers\SendEmailController; 
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -120,6 +121,18 @@ Route::get('/items', function () {
 })->name('items.index');
 
 Route::get('/items/{id}', [LensLabController::class, 'show'])->name('items.show');
+
+/*
+|--------------------------------------------------------------------------
+| Email Routes - I (Public atau Auth)
+|--------------------------------------------------------------------------
+*/
+
+// Route Send Email (Public - untuk testing)
+Route::get('/send-mail', [SendEmailController::class, 'index'])->name('kirim-email');
+
+// Route Send Email (POST)
+Route::post('/post-email', [SendEmailController::class, 'store'])->name('post-email');
 
 /*
 |--------------------------------------------------------------------------
