@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalog Items - LensLab</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 </head>
 <body>
     <div class="container mt-4">
@@ -54,18 +55,43 @@
     <div class="container mt-4">
     <h2>{{ $title ?? 'Katalog Items' }}</h2>
 
-    {{-- Admin Menu (hanya tampil untuk admin) --}}
-    @auth
-        @if(Auth::user()->role === 'admin')
-        <div class="alert alert-info">
-            <i class="bi bi-shield-lock"></i> 
-            Anda login sebagai <strong>Admin</strong>. 
-            <a href="{{ route('admin.dashboard') }}" class="alert-link">
-                Lihat Dashboard Admin
-            </a>
+    {{-- Action Buttons --}}
+    <div class="row mb-4">
+        <div class="col-12">
+            @auth
+                @if(Auth::user()->role === 'admin')
+                    <div class="alert alert-info d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="bi bi-shield-lock"></i> 
+                            Anda login sebagai <strong>Admin</strong>. 
+                            <a href="{{ route('admin.dashboard') }}" class="alert-link">Lihat Dashboard Admin</a>
+                        </div>
+                        <div>
+                            <a href="{{ route('rentals.index') }}" class="btn btn-primary btn-sm me-2">
+                                <i class="bi bi-file-earmark-text"></i> Manage Rentals
+                            </a>
+                            <a href="{{ route('items.import.form') }}" class="btn btn-success btn-sm">
+                                <i class="bi bi-upload"></i> Import Items
+                            </a>
+                        </div>
+                    </div>
+                @else
+                    <div class="alert alert-success">
+                        <i class="bi bi-camera"></i> 
+                        Tertarik sewa kamera? 
+                        <a href="{{ route('rentals.create') }}" class="btn btn-success btn-sm ms-2">
+                            <i class="bi bi-file-earmark-plus"></i> Apply for Rental
+                        </a>
+                    </div>
+                @endif
+            @else
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle"></i> 
+                    Silakan <a href="{{ route('login') }}" class="alert-link">login</a> untuk mengajukan rental kamera.
+                </div>
+            @endauth
         </div>
-        @endif
-    @endauth
+    </div>
 
         <!-- Form Pencarian dan Filter Section -->
         <div class="row mb-4">
@@ -235,10 +261,19 @@
                         </td>
                         <td>{{ Str::limit($item->description, 50) }}</td>
                         <td>
-                            {{-- Tombol Edit --}}
-                            <a href="{{ route('items.edit', $item->item_id) }}" class="btn btn-warning btn-sm me-1">
-                                <i class="bi bi-pencil"></i> Edit
+                            {{-- Tombol Detail untuk semua user --}}
+                            <a href="{{ route('items.show', $item->item_id) }}" class="btn btn-info btn-sm me-1">
+                                <i class="bi bi-eye"></i> Detail
                             </a>
+
+                            @auth
+                                @if(Auth::user()->role === 'admin')
+                                    {{-- Tombol Edit hanya untuk Admin --}}
+                                    <a href="{{ route('items.edit', $item->item_id) }}" class="btn btn-warning btn-sm me-1">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </a>
+                                @endif
+                            @endauth
                             
                             {{-- Tombol Delete dengan Form --}}
                             <form method="POST" 

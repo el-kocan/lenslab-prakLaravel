@@ -108,6 +108,32 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
     Route::get('/items/{id}/edit', [LensLabController::class, 'edit'])->name('items.edit');
     Route::put('/items/{id}', [LensLabController::class, 'update'])->name('items.update');
     Route::delete('/items/{id}', [LensLabController::class, 'destroy'])->name('items.destroy');
+    
+    // Rental Management untuk Admin
+    Route::get('/rentals', [App\Http\Controllers\RentalController::class, 'index'])->name('rentals.index');
+    Route::put('/rentals/{id}', [App\Http\Controllers\RentalController::class, 'update'])->name('rentals.update');
+    Route::delete('/rentals/{id}', [App\Http\Controllers\RentalController::class, 'destroy'])->name('rentals.destroy');
+    
+    // Export Rentals ke Excel
+    Route::get('/rentals/export', [App\Http\Controllers\RentalController::class, 'export'])->name('rentals.export');
+    
+    // Import Items dari Excel
+    Route::get('/items/import', function() {
+        return view('items.import', ['title' => 'Import Items']);
+    })->name('items.import.form');
+    Route::post('/items/import', [LensLabController::class, 'import'])->name('items.import');
+    Route::get('/items/template', [LensLabController::class, 'downloadTemplate'])->name('items.template');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Rental Routes - User yang Login (middleware: auth)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('auth')->group(function () {
+    Route::get('/rentals/create', [App\Http\Controllers\RentalController::class, 'create'])->name('rentals.create');
+    Route::post('/rentals', [App\Http\Controllers\RentalController::class, 'store'])->name('rentals.store');
 });
 
 /*

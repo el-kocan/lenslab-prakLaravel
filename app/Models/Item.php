@@ -33,4 +33,12 @@ class Item extends Model
         'category_id' => 'integer',
         'created_by' => 'integer',
     ];
+
+    /**
+     * Relationship to Rentals
+     */
+    public function rentals()
+    {
+        return $this->hasMany(Rental::class, 'item_id', 'item_id');
+    }
 }

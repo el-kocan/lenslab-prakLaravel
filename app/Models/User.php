@@ -52,4 +52,12 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    /**
+     * Relationship to Rentals
+     */
+    public function rentals()
+    {
+        return $this->hasMany(Rental::class);
+    }
 }

@@ -253,4 +253,54 @@ class LensLabController extends Controller
             'email' => 'lenslab2112@gmail.com'
         ]);
     }
+
+    /**
+     * Import items from Excel
+     */
+    public function import(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,xls|max:2048'
+        ]);
+
+        try {
+            \Maatwebsite\Excel\Facades\Excel::import(
+                new \App\Imports\ItemsImport, 
+                $request->file('file')
+            );
+
+            return redirect()->route('catalog')
+                ->with('success', 'Items imported successfully!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Import failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Download Excel template for import
+     */
+    public function downloadTemplate()
+    {
+        $items = [
+            ['item_name', 'category_id', 'price_per_day', 'stock', 'description'],
+            ['Canon EOS R5', '1', '500000', '5', 'Professional mirrorless camera'],
+            ['Sony A7 III', '1', '450000', '3', 'Full-frame mirrorless camera'],
+            ['Nikon 24-70mm f/2.8', '2', '300000', '8', 'Professional zoom lens'],
+        ];
+
+        $export = new class($items) implements \Maatwebsite\Excel\Concerns\FromArray {
+            protected $data;
+            
+            public function __construct($data) {
+                $this->data = $data;
+            }
+            
+            public function array(): array {
+                return $this->data;
+            }
+        };
+
+        return \Maatwebsite\Excel\Facades\Excel::download($export, 'items_template.xlsx');
+    }
 }
