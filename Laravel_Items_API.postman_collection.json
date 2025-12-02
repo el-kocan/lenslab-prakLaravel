@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "Laravel Items API",
+    "description": "RESTful API Collection untuk Item Management - Laravel 11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Items",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/items?page=1",
+          "host": ["{{base_url}}"],
+          "path": ["items"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Mengambil daftar semua items dengan pagination (10 items per halaman)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Item",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/items/1",
+          "host": ["{{base_url}}"],
+          "path": ["items", "1"]
+        },
+        "description": "Mengambil detail satu item berdasarkan ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"item_name\": \"Lensa Canon 50mm\",\n    \"category_id\": 2,\n    \"price_per_day\": 75000,\n    \"stock\": 10,\n    \"description\": \"Lensa fix 50mm f/1.8\",\n    \"item_photo\": \"https://example.com/lens.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/items",
+          "host": ["{{base_url}}"],
+          "path": ["items"]
+        },
+        "description": "Membuat item baru dengan validation"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"item_name\": \"Kamera Canon EOS 90D (Updated)\",\n    \"category_id\": 1,\n    \"price_per_day\": 175000,\n    \"stock\": 8,\n    \"description\": \"Kamera DSLR professional - Updated\",\n    \"item_photo\": \"https://example.com/photo-new.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/items/1",
+          "host": ["{{base_url}}"],
+          "path": ["items", "1"]
+        },
+        "description": "Mengupdate item yang sudah ada"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Item",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/items/1",
+          "host": ["{{base_url}}"],
+          "path": ["items", "1"]
+        },
+        "description": "Menghapus item berdasarkan ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Validation Error Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"item_name\": \"\",\n    \"price_per_day\": -1000\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/items",
+          "host": ["{{base_url}}"],
+          "path": ["items"]
+        },
+        "description": "Test validation error - Expected 422 response"
+      },
+      "response": []
+    },
+    {
+      "name": "Item Not Found Test",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/items/99999",
+          "host": ["{{base_url}}"],
+          "path": ["items", "99999"]
+        },
+        "description": "Test item not found - Expected 404 response"
+      },
+      "response": []
+    }
+  ]
+}
